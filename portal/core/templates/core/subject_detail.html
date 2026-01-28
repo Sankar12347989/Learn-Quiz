@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+<article class="card full">
+  <img
+  src="{% if s.image %}{{ s.image.url }}{% else %}{% static 'images/web2.webp' %}{% endif %}"
+  alt="{{ s.title }}"
+  class="subject-image"
+/>
+  <h2>{{ subject.title }}</h2>
+  <p class="sub">{{ subject.short_description }}</p>
+  <div class="content">{{ subject.learning_content|linebreaks }}</div>
+  <div class="actions">
+    <a class="btn" href="{% url 'quiz_start' subject.slug %}">Start Quiz</a>
+  </div>
+</article>
+{% endblock %}

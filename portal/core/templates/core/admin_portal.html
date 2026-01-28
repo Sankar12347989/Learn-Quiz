@@ -1,0 +1,40 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+<div class="card full">
+  <img
+    src="{% static 'images/logo.png' %}"
+    alt="Admin Portal"
+    class="admin-image"
+  />
+  <h2>Admin Portal</h2>
+  <p>Full access to users, subjects, quizzes, and feedback.</p>
+
+  <h3>Users</h3>
+  <div class="grid cards">
+    {% for u in users %}
+    <div class="card">
+      <strong>{{ u.username }}</strong><br />Email: {{ u.email }}
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>Subjects</h3>
+  <div class="grid cards">
+    {% for s in subjects %}
+    <div class="card">
+      <strong>{{ s.title }}</strong>
+      <p>{{ s.short_description }}</p>
+      <a href="/admin/core/subject/{{ s.id }}/change/" class="btn">Edit</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h3>Feedback</h3>
+  <div class="grid cards">
+    {% for f in feedbacks %}
+    <div class="card"><strong>{{ f.email }}</strong><br />{{ f.message }}</div>
+    {% endfor %}
+  </div>
+
+  <p><a class="btn" href="/admin/">Go to Django Admin</a></p>
+</div>
+{% endblock %}

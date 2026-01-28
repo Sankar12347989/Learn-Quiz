@@ -1,0 +1,190 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+
+<div class="about-container">
+  <div class="card full about-header">
+    <h1>About Learn&Quiz</h1>
+    <p class="subtitle">
+      Empowering developers through interactive learning and assessment
+    </p>
+  </div>
+  <br />
+  <div class="grid two">
+    <div class="card">
+      <h3>🎯 Our Mission</h3>
+      <p>
+        Learn&Quiz is dedicated to democratizing coding education. We believe
+        that everyone should have access to high-quality programming education,
+        regardless of their background or location. Our platform combines
+        theoretical knowledge with practical application through interactive
+        quizzes and hands-on projects.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>🚀 What We Offer</h3>
+      <ul>
+        <li>
+          <strong>Comprehensive Subjects:</strong> From Python basics to
+          advanced web development
+        </li>
+        <li>
+          <strong>Interactive Quizzes:</strong> Test your knowledge with
+          real-time feedback
+        </li>
+        <li>
+          <strong>Progress Tracking:</strong> Monitor your learning journey with
+          detailed analytics
+        </li>
+        <li>
+          <strong>Certificates:</strong> Earn shareable certificates upon quiz
+          completion
+        </li>
+        <li>
+          <strong>Community:</strong> Join a growing community of learners and
+          developers
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <br />
+
+  <div class="card full">
+    <h3>📚 Learning Approach</h3>
+    <p>
+      Our unique learning methodology combines structured content with gamified
+      assessment. Each subject includes:
+    </p>
+    <div class="grid three">
+      <div class="feature-item">
+        <div class="feature-icon">📖</div>
+        <h4>Structured Lessons</h4>
+        <p>
+          Well-organized learning materials covering fundamental to advanced
+          concepts
+        </p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🧠</div>
+        <h4>Interactive Quizzes</h4>
+        <p>
+          Engaging multiple-choice questions that reinforce learning objectives
+        </p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🏆</div>
+        <h4>Achievement System</h4>
+        <p>
+          Earn certificates and track progress with our comprehensive scoring
+          system
+        </p>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="grid two">
+    <div class="card">
+      <h3>👨‍💻 For Learners</h3>
+      <p>
+        Whether you're a complete beginner or looking to sharpen your skills,
+        Learn&Quiz provides the tools you need to succeed. Our adaptive learning
+        system helps you focus on areas that need improvement, ensuring
+        efficient skill development.
+      </p>
+      <p><strong>Key Benefits:</strong></p>
+      <ul>
+        <li>Self-paced learning</li>
+        <li>Instant feedback on quizzes</li>
+        <li>Progress visualization</li>
+        <li>Mobile-friendly interface</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>🛠️ For Educators</h3>
+      <p>
+        Admin tools allow educators to manage content, track student progress,
+        and analyze learning outcomes. Our platform supports creating custom
+        quizzes and subjects, making it perfect for educational institutions and
+        corporate training programs.
+      </p>
+      <p><strong>Admin Features:</strong></p>
+      <ul>
+        <li>User management</li>
+        <li>Content creation tools</li>
+        <li>Analytics dashboard</li>
+        <li>Feedback collection</li>
+      </ul>
+    </div>
+  </div>
+  <br />
+  <div class="card full stats-section">
+    <h3>📊 Platform Statistics</h3>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">25+</div>
+        <div class="stat-label">Coding Subjects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1000+</div>
+        <div class="stat-label">Quiz Questions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Active Learners</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="card full">
+    <h3>🌟 Why Choose Learn&Quiz?</h3>
+    <div class="why-choose-grid">
+      <div class="why-item">
+        <div class="why-icon">⭐</div>
+        <h4>Quality Content</h4>
+        <p>
+          Expert-curated content that stays current with industry standards and
+          best practices.
+        </p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📱</div>
+        <h4>Accessibility</h4>
+        <p>
+          Learn anytime, anywhere with our responsive design that works on all
+          devices.
+        </p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">👥</div>
+        <h4>Community Support</h4>
+        <p>
+          Join forums and discussion groups to connect with fellow learners and
+          mentors.
+        </p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔄</div>
+        <h4>Continuous Updates</h4>
+        <p>
+          Regular content updates ensure you always have access to the latest
+          technologies and trends.
+        </p>
+      </div>
+    </div>
+  </div>
+  <br />
+  <div class="card full contact-cta">
+    <h3>📞 Get in Touch</h3>
+    <p>
+      Have questions or feedback? We'd love to hear from you! Visit our contact
+      page or reach out through our support channels.
+    </p>
+    <a href="{% url 'contact' %}" class="btn">Contact Us</a>
+  </div>
+</div>
+{% endblock %}

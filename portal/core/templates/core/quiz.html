@@ -1,0 +1,131 @@
+{% extends 'core/base.html' %} {% load static %} {% block quiz_navbar %}
+<header class="navbar">
+  <a class="brand" href="{% url 'home' %}">Learn&Quiz</a>
+  <nav>
+    <a href="{% url 'home' %}">Home</a>
+    <span class="user-pill">{{ user.username }}</span>
+    <a href="{% url 'logout' %}">Logout</a>
+  </nav>
+</header>
+{% endblock %} {% block content %}
+<div class="quiz-container">
+  <div class="quiz-header">
+    <img
+      src="{% static 'images/web2.webp' %}"
+      alt="{{ subject.title }}"
+      class="quiz-header-image"
+    />
+    <div class="quiz-title">
+      <h1>🧠 {{ subject.title }} Quiz</h1>
+      <p>Test your knowledge and earn points!</p>
+    </div>
+    <div class="quiz-progress">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="progress-text"
+        >Question <span id="current-q">1</span> of {{ questions|length }}</span
+      >
+    </div>
+  </div>
+
+  {% if not quiz %}
+  <div class="card full quiz-empty">
+    <div class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No Quiz Available</h3>
+      <p>This subject doesn't have a quiz yet. Check back later!</p>
+      <a href="{% url 'subject_detail' subject.slug %}" class="btn"
+        >Back to Subject</a
+      >
+    </div>
+  </div>
+  {% else %}
+  <form method="post" class="quiz-form" id="quizForm">
+    {% csrf_token %}
+    <div class="questions-container">
+      {% for q in questions %}
+      <div class="question-card" data-question="{{ forloop.counter }}">
+        <div class="question-header">
+          <div class="question-number">{{ forloop.counter }}</div>
+          <h3 class="question-text">{{ q.text }}</h3>
+        </div>
+        <div class="choices-container">
+          {% for c in q.choices.all %}
+          <label class="choice-option">
+            <input
+              type="radio"
+              name="question_{{ q.id }}"
+              value="{{ c.id }}"
+              required
+            />
+            <span class="choice-text">{{ c.text }}</span>
+            <span class="choice-checkmark"></span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-outline" id="prevBtn" disabled>
+        Previous
+      </button>
+      <button type="button" class="btn" id="nextBtn">Next</button>
+      <button
+        type="submit"
+        formaction="{% url 'quiz_submit' subject.slug %}"
+        class="btn btn-primary hidden"
+        id="submitBtn"
+      >
+        Submit Quiz
+      </button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const questions = document.querySelectorAll(".question-card");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const progressFill = document.querySelector(".progress-fill");
+    const currentQ = document.getElementById("current-q");
+    let currentQuestion = 0;
+
+    function showQuestion(index) {
+      questions.forEach((q, i) => {
+        q.style.display = i === index ? "block" : "none";
+      });
+
+      currentQ.textContent = index + 1;
+      const progress = ((index + 1) / questions.length) * 100;
+      progressFill.style.width = progress + "%";
+
+      prevBtn.disabled = index === 0;
+      nextBtn.classList.toggle("hidden", index === questions.length - 1);
+      submitBtn.classList.toggle("hidden", index !== questions.length - 1);
+    }
+
+    nextBtn.addEventListener("click", function () {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+      }
+    });
+
+    prevBtn.addEventListener("click", function () {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+      }
+    });
+
+    // Initialize
+    showQuestion(0);
+  });
+</script>
+{% endblock %}

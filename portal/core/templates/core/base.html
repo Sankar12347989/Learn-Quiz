@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Online Learning & Quiz Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="/static/css/styles.css" rel="stylesheet" />
+    <script defer src="/static/js/app.js"></script>
+  </head>
+  <body>
+    {% if not hide_navbar %}
+   <header class="navbar">
+  <a class="brand" href="{% url 'home' %}">Learn&Quiz</a>
+
+  <!-- Hamburger button -->
+  <button class="menu-toggle">☰</button>
+
+  <nav class="nav-links">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'subjects' %}">Quiz</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'logout' %}">Logout</a>
+      {% if user.is_superuser %}
+        <a class="admin" href="{% url 'admin_portal' %}">Admin</a>
+      {% endif %}
+      <span class="user-pill">{{ user.username }}</span>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a class="cta" href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+    {% endif %} {% block quiz_navbar %}{% endblock %}
+
+    <main class="container">
+      {% for message in messages %}
+      <div class="alert {{ message.tags }}">{{ message }}</div>
+      {% endfor %} {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h4>Contact</h4>
+          <p>Email: support@learnquiz.example</p>
+          <p>Phone: +91 90000 00000</p>
+          <p>Address: Tenkasi, Tamil Nadu</p>
+        </div>
+        <div>
+          <h4>Social</h4>
+          <p>
+            <a href="#">Twitter</a> · <a href="#">LinkedIn</a> ·
+            <a href="#">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h4>About</h4>
+          <p>
+            Practice coding concepts, test yourself, and earn certificates that
+            showcase your progress.
+          </p>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe
+          title="Map"
+          src="https://maps.google.com/maps?q=Tenkasi&t=&z=11&ie=UTF8&iwloc=&output=embed"
+        ></iframe>
+      </div>
+    </footer>
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    toggleBtn.addEventListener("click", function () {
+      navLinks.classList.toggle("show");
+    });
+  });
+</script>
+  </body>
+</html>

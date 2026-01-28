@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+<section class="subjects-list">
+  <h1>Choose a Subject</h1>
+  <div class="grid cards">
+    {% for s in subjects %}
+    <a class="card subject-card" href="{% url 'subject_detail' s.slug %}">
+      <img
+        src="{% if s.image %}{{ s.image.url }}{% else %}{% static 'images/web2.webp' %}{% endif %}"
+        alt="{{ s.title }}"
+        class="subject-image"
+      />
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.short_description }}</p>
+    </a>
+    {% empty %}
+    <p>No subjects available yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

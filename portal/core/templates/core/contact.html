@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+<div class="grid two">
+  <div class="card">
+    <img
+      src="{% static 'images/logo.png' %}"
+      alt="Contact Us"
+      class="contact-image"
+    />
+    <h2>Contact us</h2>
+    <p>Email: support@learnquiz.example</p>
+    <p>Phone: +91 90000 00000</p>
+    <p>Location: Tenkasi, Tamil Nadu</p>
+    <div class="map-embed">
+      <iframe
+        title="Map"
+        src="https://maps.google.com/maps?q=Tenkasi&t=&z=11&ie=UTF8&iwloc=&output=embed"
+      ></iframe>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Feedback</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label>Name<input type="text" name="name" required /></label>
+      <label>Email<input type="email" name="email" required /></label>
+      <label
+        >Message<textarea name="message" rows="5" required></textarea>
+      </label>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

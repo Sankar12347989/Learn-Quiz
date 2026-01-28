@@ -1,0 +1,98 @@
+{% extends 'core/base.html' %} {% load static %} {% block content %}
+
+<section class="hero">
+
+  <div class="hero-content">
+    <h1>Welcome to Learn&Quiz</h1>
+    <p>
+      Master coding skills through interactive quizzes and comprehensive
+      learning materials. Join thousands of students in their coding journey.
+    </p>
+    <a href="{% url 'subjects' %}" class="btn">Explore Subjects</a>
+  </div>
+</section>
+
+<section class="stats">
+  <h2>Platform Statistics</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <h3>{{ total_subjects }}</h3>
+      <p>Coding Subjects</p>
+  </div>
+  
+    <div class="stat-card">
+      <div class="stat-icon">🧠</div>
+      <h3>{{ total_quizzes }}</h3>
+      <p>Interactive Quizzes</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <h3>{{ total_users }}</h3>
+      <p>Active Students</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <h3>{{ total_attempts }}</h3>
+      <p>Quiz Attempts</p>
+    </div>
+  </div>
+</section>
+
+{% if recent_attempts %}
+<section class="recent-activity">
+  <h2>Recent Activity</h2>
+  <div class="activity-list">
+    {% for attempt in recent_attempts %}
+    <div class="activity-item">
+      <span class="activity-user">You</span>
+      <span class="activity-subject">{{ attempt.subject.title }}</span>
+      <span class="activity-score"
+        >{{ attempt.score }}/{{ attempt.total }}</span
+      >
+      <span class="activity-date"
+        >{{ attempt.completed_at|date:"M d, H:i" }}</span
+      >
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Subjects list removed from home page per UX change; use the Quiz link in the navbar to view subjects -->
+
+<section class="features">
+  <div class="container">
+    <h2>Why Choose Learn&Quiz?</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>📖 Comprehensive Learning</h3>
+        <p>
+          Access detailed learning materials for each coding subject before
+          taking quizzes.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🎯 Interactive Quizzes</h3>
+        <p>
+          Test your knowledge with multiple-choice questions and get instant
+          feedback.
+        </p>
+      </div>
+      <div class="card">
+        <h3>🏆 Certificates</h3>
+        <p>
+          Earn certificates upon completing quizzes to showcase your
+          achievements.
+        </p>
+      </div>
+      <div class="card">
+        <h3>📈 Progress Tracking</h3>
+        <p>
+          Monitor your learning progress and see your improvement over time.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
